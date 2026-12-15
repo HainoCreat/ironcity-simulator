@@ -4,6 +4,10 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
 from sqlalchemy import Enum as SAEnum
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 import os
 
 class Base(DeclarativeBase):

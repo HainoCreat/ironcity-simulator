@@ -34,7 +34,7 @@ class Citizen(Base):
 
     role: Mapped[CitizenRole] = mapped_column(
         enum_column(CitizenRole),
-        default=CitizenRole.IDLE,
+        default=CitizenRole.WORKER,
         nullable=False,
     )
 
@@ -74,5 +74,5 @@ class EventLog(Base):
 
     tick_number: Mapped[int]
     event_type: Mapped[str] = mapped_column(String(50)) 
-    message: Mapped[str] = mapped_column(Text)
+    # message: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(default=datetime.utcnow)
