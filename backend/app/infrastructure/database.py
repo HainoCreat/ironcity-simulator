@@ -2,6 +2,8 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy import create_engine
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
+from sqlalchemy import Enum as SAEnum
+
 import os
 
 class Base(DeclarativeBase):
@@ -20,3 +22,11 @@ SyncSessionLocal = sessionmaker(bind=sync_engine)
 async def get_db():
     async with AsyncSessionLocal() as session:
         yield session
+
+def enum_column(enum_cls):
+    return SAEnum(
+        enum_cls,
+        native_enum=False,
+        length=50,
+        validate_strings=True,
+    )
