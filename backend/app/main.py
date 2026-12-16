@@ -1,4 +1,5 @@
-from app.api.city_router import router as city_router
+from app.presentation.api.city_router import router as city_router
+from app.presentation.admin.setup import setup_admin
 from fastapi import FastAPI
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,3 +25,4 @@ app.add_middleware(
 )
 
 app.include_router(city_router)
+setup_admin(app)
